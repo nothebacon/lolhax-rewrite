@@ -43,11 +43,9 @@
 -- credit2 thanks Damian :content: for the funni for entity disabler
 -- credit to RegularVynixu aka vynixu for the letting me use the plr detection method!
 local Loadtime = tick()
-local Repository = "https://raw.githubusercontent.com/RectangularObject/LinoriaLib/main/"
-
-local Library = loadstring(game:HttpGet(Repository .. "Library.lua"))()
-local ThemeManager = loadstring(game:HttpGet(Repository .. "addons/ThemeManager.lua"))()
-local SaveManager = loadstring(game:HttpGet(Repository .. "addons/SaveManager.lua"))()
+local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
+local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
+local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
 
 local ErrorMessageOut
 ErrorMessageOut = game:GetService("LogService").MessageOut:Connect(function(Message, Type)
