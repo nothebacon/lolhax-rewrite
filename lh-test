@@ -1035,18 +1035,6 @@ local Connections = {
             end
         end
 
-        if Toggles.GA_EatCandies.Value and Options.GA_EatCandies_K:GetState() then
-            local Candy = LocalPlayer.Backpack:FindFirstChild("Candy")
-
-            if Candy and Candy:FindFirstChild("Remote") and not Candy:FindFirstChild("Meshes/DOORS_EvilCandy_Cube", true) then
-                Candy.Parent = LocalPlayer.Character
-			end
-
-            if LocalPlayer.Character:FindFirstChild("Candy") and LocalPlayer.Character.Candy:FindFirstChild("Remote") and not LocalPlayer.Character.Candy:FindFirstChild("Meshes/DOORS_EvilCandy_Cube", true) then
-				LocalPlayer.Character.Candy.Remote:FireServer()
-			end
-		end
-
         if not LocalPlayer.Character:GetAttribute("Hiding") then
             if workspace:FindFirstChild("Eyes") and Toggles.ES_AntiEyes.Value then
                 for _, v in workspace:GetChildren() do
