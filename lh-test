@@ -373,7 +373,7 @@ local MiscPickups = {
     ["Briefcase"] = "Briefcase",
     ["Flare"] = "Flare",
     ["PocketMirror"] = "Pocket Mirror",
-    ["SecretCD] = "SecretCD",
+    ["SecretCD"] = "SecretCD",
     ["PeachCobbler"] = "PeachCobbler",
     ["Scanner"] = "Scanner",
 }
