@@ -324,10 +324,10 @@ local LightSources = {
     "Lighter",
     "LaserPointer",
     "Bulklight",
-    "Glowsticks"
-	"Shakelight"
-	"MoonlightCandle"
-	"Lantern"
+    "Glowsticks",
+	"Shakelight",
+	"MoonlightCandle",
+	"Lantern",
 }
 
 local MiscPickups = {
