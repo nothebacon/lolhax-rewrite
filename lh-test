@@ -1,4 +1,4 @@
-local executedAt = os.clock()
+-- local executedAt = os.clock()
 
 while task.wait(1) do
     local elapsed = math.round(os.clock() - executedAt)
