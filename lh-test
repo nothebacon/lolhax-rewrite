@@ -14,10 +14,10 @@ getgenv().Lolhax = {
 local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
 local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
 local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
+local ThemeManager = loadstring(game:HttpGet(repo .. "addons/ThemeManager.lua"))()
 
 -- UI vvv
-
-local Window = Library:CreateWindow({ Title = " LOLHAX-REWRITE ┃ ".. game.Players.LocalPlayer.Name, Center = false, AutoShow = false, TabPadding = 3, MenuFadeTime = 0.15 })
+local Window = Library:CreateWindow({ Title = " LOLHAX-REWRITE ┃ ".. LocalPlayer.Name, Center = false, AutoShow = false, TabPadding = 3, MenuFadeTime = 0.15 })
 local Tabs = { General = Window:AddTab("General"), Exploit = Window:AddTab("Exploits"), ESP = Window:AddTab("ESP"), Visuals = Window:AddTab("Visuals"), Misc = Window:AddTab("Miscellaneous"), Config = Window:AddTab("Config") }
 
 local GeneralAutomation = Tabs.General:AddLeftGroupbox("Automation")
@@ -127,7 +127,7 @@ ESPInteractables_Main:AddDivider()
 ESPInteractables_Main:AddToggle("ESPI_M_Name", { Text = "Name", Default = false })
 ESPInteractables_Main:AddToggle("ESPI_M_Distance", { Text = "Distance", Default = false })
 ESPInteractables_Main:AddToggle("ESPI_M_Fill", { Text = "Highlight Fill", Default = false })
-ESPInteractables_Main:AddToggle("ESPI_M_Enabled", { Text = "Highlight Outline", Default = false })
+ESPInteractables_Main:AddToggle("ESPI_M_Outline", { Text = "Highlight Outline", Default = false })
 
 -- BRO IM SO SORRY LINORIA MADE ME DO IT THIS WAY PLEASE LORD FORGIVE ME
 local ESPInteractables_Configurate = ESPInteractables:AddTab("Configurate")
@@ -139,7 +139,7 @@ ESPInteractables_Configurate:AddToggle("ESPI_C_DoorKeys", { Text = "Door Key", D
 :AddColorPicker("ESPI_C_DoorKeys_F", { Default = Color3.new(1, 1, 1), Title = "Fill Color" })
 :AddColorPicker("ESPI_C_DoorKeys_O", { Default = Color3.new(1, 1, 1), Title = "Outline Color" })
 
-ESPInteractables_Configurate:AddToggle("ESPI_C_GoldPiles", { Text = "Door", Default = false })
+ESPInteractables_Configurate:AddToggle("ESPI_C_GoldPiles", { Text = "Gold Pile", Default = false })
 :AddColorPicker("ESPI_C_GoldPiles_F", { Default = Color3.new(1, 1, 1), Title = "Fill Color" })
 :AddColorPicker("ESPI_C_GoldPiles_O", { Default = Color3.new(1, 1, 1), Title = "Outline Color" })
 
@@ -298,7 +298,7 @@ LXNotifications.Name = "_LXNotifications"
 
 local NotificationHolder = Instance.new("Frame", LXNotifications)
 NotificationHolder.Size = UDim2.fromScale(1, 1)
-NotificationHolder.Transparency = 1
+NotificationHolder.BackgroundTransparency = 1
 
 local ClonedCollision = LocalPlayer.Character.CollisionPart:Clone()
 ClonedCollision.Name = "_CollisionClone"
@@ -422,6 +422,9 @@ end)
 
 -- Functions vvv
 
+local epiklistofpeople = {}
+local LXUser = {}
+
 function lawl(Parent, Text)
     if Toggles.ESPP_Enabled.Value then
         local Highlight, TextLabel = Esp(Parent, Parent, Parent.Name, Options.ESPPLAYERFILLCOLOR.Value, Options.ESPPLAYEROUTLINECOLOR.Value)
@@ -506,14 +509,14 @@ function Notify(TitleText, SubText, Duration, Force)
     Main.AnchorPoint = Vector2.new(Alignment, 0.5)
     Main.Size = UDim2.fromScale(0.19 * DPISize, 0.045 * DPISize)
     Main.Position = UDim2.fromScale(0.5, 0.5)
-    Main.Transparency = 1
+    Main.BackgroundTransparency = 1
 
     local Line = Instance.new("Frame", Main)
     Line.AnchorPoint = Vector2.new(0, 1)
     Line.BorderSizePixel = 0
     Line.Position = UDim2.fromScale(0, 1)
     Line.Size = UDim2.fromScale(0, 0.03)
-    Line.Transparency = 1
+    Line.BackgroundTransparency = 1
 
     local LXLogo = Instance.new("ImageLabel", Main)
     LXLogo.AnchorPoint = Vector2.new(0.5, 0.5)
@@ -521,7 +524,7 @@ function Notify(TitleText, SubText, Duration, Force)
     LXLogo.Size = UDim2.fromScale(0.121, 0.9)
     LXLogo.Image = "rbxassetid://90305907167101"
     LXLogo.ScaleType = Enum.ScaleType.Fit
-    LXLogo.Transparency = 1
+    LXLogo.ImageTransparency = 1
 
     local Title = Instance.new("TextLabel", Main)
     Title.AnchorPoint = Vector2.new(0, 0.5)
@@ -533,7 +536,7 @@ function Notify(TitleText, SubText, Duration, Force)
     Title.TextSize = 1
     Title.TextStrokeTransparency = 0.5
     Title.TextXAlignment = Enum.TextXAlignment.Left
-    Title.Transparency = 1
+    Title.TextTransparency = 1
 
     local Description = Instance.new("TextLabel", Main)
     Description.AnchorPoint = Vector2.new(0, 0.5)
@@ -545,7 +548,7 @@ function Notify(TitleText, SubText, Duration, Force)
     Description.TextSize = 1
     Description.TextStrokeTransparency = 0.5
     Description.TextXAlignment = Enum.TextXAlignment.Left
-    Description.Transparency = 1
+    Description.TextTransparency = 1
 
     local Number = math.max(Title.TextBounds.X, Description.TextBounds.X) * 1.125
     local FinalOffset = math.clamp(Number - 265, 0, 9e9)
@@ -584,8 +587,8 @@ function Notify(TitleText, SubText, Duration, Force)
     local Info = TweenInfo.new(4 / 3, Enum.EasingStyle.Quart, Enum.EasingDirection.Out)
     game:GetService("TweenService"):Create(Main, Info, {Position = UDim2.fromScale(0.5, 0.6 + Offset)}):Play()
 
-    game:GetService("TweenService"):Create(Main, Info, {Transparency = 0.35}):Play()
-    game:GetService("TweenService"):Create(Line, Info, {Transparency = 0}):Play()
+    game:GetService("TweenService"):Create(Main, Info, {BackgroundTransparency = 0.35}):Play()
+    game:GetService("TweenService"):Create(Line, Info, {BackgroundTransparency = 0}):Play()
     game:GetService("TweenService"):Create(LXLogo, Info, {ImageTransparency = 0}):Play()
     game:GetService("TweenService"):Create(Title, Info, {TextTransparency = 0}):Play()
     game:GetService("TweenService"):Create(Description, Info, {TextTransparency = 0}):Play()
@@ -597,8 +600,8 @@ function Notify(TitleText, SubText, Duration, Force)
         local MainTween = game:GetService("TweenService"):Create(Main, Info, {Position = UDim2.fromScale(0.5, 0.525)})
         MainTween:Play()
 
-        game:GetService("TweenService"):Create(Main, Info, {Transparency = 1}):Play()
-        game:GetService("TweenService"):Create(Line, Info, {Transparency = 1}):Play()
+        game:GetService("TweenService"):Create(Main, Info, {BackgroundTransparency = 1}):Play()
+        game:GetService("TweenService"):Create(Line, Info, {BackgroundTransparency = 1}):Play()
         game:GetService("TweenService"):Create(LXLogo, Info, {ImageTransparency = 1}):Play()
         game:GetService("TweenService"):Create(Title, Info, {TextTransparency = 1}):Play()
         game:GetService("TweenService"):Create(Description, Info, {TextTransparency = 1}):Play()
@@ -612,132 +615,85 @@ function Notify(TitleText, SubText, Duration, Force)
 end
 
 function HasItem(Item)
-    return (LocalPlayer.Character:FindFirstChild(Item) or LocalPlayer.Backpack:FindFirstChild(Item))
+    local Character = LocalPlayer.Character
+    local Backpack = LocalPlayer:FindFirstChildOfClass("Backpack")
+    return (Character and Character:FindFirstChild(Item)) or (Backpack and Backpack:FindFirstChild(Item))
 end
 
 function GetHiding()
-    local Closest
-    local Prompt
+    local CurrentRoom = Rooms[LocalPlayer:GetAttribute("CurrentRoom")]
+    local Character = LocalPlayer.Character
+    local Collision = Character and Character:FindFirstChild("Collision")
+    if not CurrentRoom or not Collision then
+        return nil
+    end
 
-    for _, v in Rooms[LocalPlayer:GetAttribute("CurrentRoom")].Assets:GetChildren() do
-        if v:IsA("Model") then
+    local ClosestDistance = math.huge
+    local ClosestPrompt
 
-            if v.Name == "Locker_Large" or v.Name == "Wardrobe" or v.Name == "Toolshed" or v.Name == "Bed" or v.Name == "Rooms_Locker" or v.Name == "Rooms_Locker_Fridge" or v.Name == "Backdoor_Wardrobe" and v:FindFirstChild("HidePrompt") and v:FindFirstChild("HiddenPlayer") then
+    local function Consider(Spot, Prompt, HiddenPlayer, BlockedRoot)
+        if not Spot or not Prompt or not HiddenPlayer or not Spot.PrimaryPart then
+            return
+        end
 
-                if not v.HiddenPlayer.Value and not v:FindFirstChild("HideEntityOnSpot", true) then
-                    if Closest then
-                        if (LocalPlayer.Character.Collision.Position - v.PrimaryPart.Position).Magnitude < (Closest.PrimaryPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude then
-                            Closest = v
-                            Prompt = v.HidePrompt
-                        end
-                    else
-                        Closest = v
-                        Prompt = v.HidePrompt
-                    end
+        local HiddenValue = HiddenPlayer.Value
+        local IsAvailable = HiddenValue == nil or HiddenValue == "" or HiddenValue == false
+        local IsBlocked = (BlockedRoot or Spot):FindFirstChild("HideEntityOnSpot", true)
+        if not IsAvailable or IsBlocked then
+            return
+        end
 
-                end
-            elseif v.Name == "Double_Bed" then
-                for _, x in v:GetChildren() do
-                    if x.Name == "DoubleBed" and x:FindFirstChild("HidePrompt") and x:FindFirstChild("HiddenPlayer") then
-
-                        if not x.HiddenPlayer.Value and not x:FindFirstChild("HideEntityOnSpot", true) then
-                            if Closest then
-                                if (LocalPlayer.Character.Collision.Position - x.PrimaryPart.Position).Magnitude < (Closest.PrimaryPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude then
-                                    Closest = x
-                                    Prompt = x.HidePrompt
-                                end
-                            else
-                                Closest = x
-                                Prompt = x.HidePrompt
-                            end
-                        end
-
-                    end
-                end
-            elseif v.Name == "Dumpster" then
-                for _, x in v:GetChildren() do
-                    if x:FindFirstChild("HidePrompt") and x:FindFirstChild("HiddenPlayer") then
-
-                        if not x.HiddenPlayer.Value and not v.DumpsterBase:FindFirstChild("HideEntityOnSpot") then
-                            if Closest then
-                                if (LocalPlayer.Character.Collision.Position - x.PrimaryPart.Position).Magnitude < (Closest.PrimaryPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude then
-                                    Closest = x
-                                    Prompt = x.HidePrompt
-                                end
-                            else
-                                Closest = x
-                                Prompt = x.HidePrompt
-                            end
-                        end
-
-                    end
-                end
-            end
-
-        elseif v:IsA("Folder") then
-
-            if v.Name == "Blockage" then
-                for _, x in v:GetChildren() do
-                    if x:IsA("Model") and x.Name == "Wardrobe" then
-
-                        if not x.HiddenPlayer.Value then
-                            if Closest then
-                                if (LocalPlayer.Character.Collision.Position - x.PrimaryPart.Position).Magnitude < (Closest.PrimaryPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude then
-                                    Closest = x
-                                    Prompt = x.HidePrompt
-                                end
-                            else
-                                Closest = x
-                                Prompt = x.HidePrompt
-                            end
-                        end
-
-                    end
-                end
-            elseif v.Name == "Vents" then
-                for _, x in v:GetChildren() do
-                    if x.Name == "CircularVent" and v:FindFirstChild("Grate") and x.Grate:FindFirstChild("HidePrompt") and v:FindFirstChild("HiddenPlayer") then
-
-                        if not x.HiddenPlayer.Value and not v:FindFirstChild("HideEntityOnSpot", true) then
-                            if Closest then
-                                if (LocalPlayer.Character.Collision.Position - x.PrimaryPart.Position).Magnitude < (Closest.PrimaryPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude then
-                                    Closest = v
-                                    Prompt = x.Grate.HidePrompt
-                                end
-                            else
-                                Closest = v
-                                Prompt = x.Grate.HidePrompt
-                            end
-                        end
-
-                    end
-                end
-            end
-
+        local Distance = (Collision.Position - Spot.PrimaryPart.Position).Magnitude
+        if Distance < ClosestDistance then
+            ClosestDistance = Distance
+            ClosestPrompt = Prompt
         end
     end
 
-    for _, v in Rooms[LocalPlayer:GetAttribute("CurrentRoom")]:GetChildren() do
-        if v:IsA("Model") then
-            if v.Name == "CircularVent" and v.Grate:FindFirstChild("HidePrompt") and v:FindFirstChild("HiddenPlayer") then
-
-                if v.HiddenPlayer.Value ~= nil or v.HiddenPlayer.Value ~= "" and not v:FindFirstChild("HideEntityOnSpot", true) then
-                    if Closest then
-                        if (LocalPlayer.Character.Collision.Position - v.PrimaryPart.Position).Magnitude < (Closest.PrimaryPart.Position - LocalPlayer.Character.HumanoidRootPart.Position).Magnitude then
-                            Closest = v
-                            Prompt = v.Grate.HidePrompt
+    local Assets = CurrentRoom:FindFirstChild("Assets")
+    if Assets then
+        for _, v in Assets:GetChildren() do
+            if v:IsA("Model") then
+                if v.Name == "Locker_Large" or v.Name == "Wardrobe" or v.Name == "Toolshed" or v.Name == "Bed" or v.Name == "Rooms_Locker" or v.Name == "Rooms_Locker_Fridge" or v.Name == "Backdoor_Wardrobe" then
+                    Consider(v, v:FindFirstChild("HidePrompt"), v:FindFirstChild("HiddenPlayer"), v)
+                elseif v.Name == "Double_Bed" then
+                    for _, x in v:GetChildren() do
+                        if x.Name == "DoubleBed" then
+                            Consider(x, x:FindFirstChild("HidePrompt"), x:FindFirstChild("HiddenPlayer"), x)
                         end
-                    else
-                        Closest = v
-                        Prompt = v.Grate.HidePrompt
+                    end
+                elseif v.Name == "Dumpster" then
+                    for _, x in v:GetChildren() do
+                        Consider(x, x:FindFirstChild("HidePrompt"), x:FindFirstChild("HiddenPlayer"), v:FindFirstChild("DumpsterBase") or v)
                     end
                 end
-
+            elseif v:IsA("Folder") then
+                if v.Name == "Blockage" then
+                    for _, x in v:GetChildren() do
+                        if x:IsA("Model") and x.Name == "Wardrobe" then
+                            Consider(x, x:FindFirstChild("HidePrompt"), x:FindFirstChild("HiddenPlayer"), x)
+                        end
+                    end
+                elseif v.Name == "Vents" then
+                    for _, x in v:GetChildren() do
+                        if x.Name == "CircularVent" then
+                            local Grate = x:FindFirstChild("Grate")
+                            Consider(x, Grate and Grate:FindFirstChild("HidePrompt"), x:FindFirstChild("HiddenPlayer") or v:FindFirstChild("HiddenPlayer"), v)
+                        end
+                    end
+                end
             end
         end
     end
 
-    return Prompt
+    for _, v in CurrentRoom:GetChildren() do
+        if v:IsA("Model") and v.Name == "CircularVent" then
+            local Grate = v:FindFirstChild("Grate")
+            Consider(v, Grate and Grate:FindFirstChild("HidePrompt"), v:FindFirstChild("HiddenPlayer"), v)
+        end
+    end
+
+    return ClosestPrompt
 end
 
 function FindLoot(Origin)
@@ -932,9 +888,9 @@ function SolveAnchor(Code, Offset)
     local Result = ""
 
     local NumberTable = {}
-    table.insert(NumberTable, 1, string.sub(tostring(Code), 1, 1))
-    table.insert(NumberTable, 2, string.sub(tostring(Code), 2, 2))
-    table.insert(NumberTable, 3, string.sub(tostring(Code), 3, 3))
+    table.insert(NumberTable, 1, tonumber(string.sub(tostring(Code), 1, 1)))
+    table.insert(NumberTable, 2, tonumber(string.sub(tostring(Code), 2, 2)))
+    table.insert(NumberTable, 3, tonumber(string.sub(tostring(Code), 3, 3)))
 
     for i ,Number in NumberTable do
         Number += Offset
@@ -978,7 +934,8 @@ end)
 
 local Connections = {
     game:GetService("RunService").RenderStepped:Connect(function()
-        if not (LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and LocalPlayer.Character:FindFirstChild("Collision")) then return end
+        local Character = LocalPlayer.Character
+        if not Character or not (Character:FindFirstChild("HumanoidRootPart") and Character:FindFirstChild("Collision")) then return end
         if Toggles.Spamtoolz.Value and Options.Spamtoolz_X:GetState() then
             task.wait()
             for _,Player in pairs(game.Players:GetPlayers()) do
@@ -1083,7 +1040,8 @@ local Connections = {
         end
 
         if Toggles.GA_AutoInteract.Value and Options.GA_AutoInteract_K:GetState() then
-            local CurrentRoom = Rooms[ LocalPlayer:GetAttribute("CurrentRoom") ]
+            local CurrentRoom = Rooms[LocalPlayer:GetAttribute("CurrentRoom")]
+            if not CurrentRoom then return end
 
             local Targets = {}
 
@@ -1161,7 +1119,7 @@ local Connections = {
 
                         end
 
-                        if (v.Base.Position - LocalPlayer.Character.Collision.Position).Magnitude < Prompt.MaxActivationDistance * Options.GA_AutoInteract_Range.Value then
+                        if Prompt and (v.Base.Position - LocalPlayer.Character.Collision.Position).Magnitude < Prompt.MaxActivationDistance * Options.GA_AutoInteract_Range.Value then
                             fireproximityprompt(Prompt)
                         end
 
@@ -1455,7 +1413,10 @@ local Connections = {
 
             end
 
-            FindLoot(workspace.Drops)
+            local Drops = workspace:FindFirstChild("Drops")
+            if Drops then
+                FindLoot(Drops)
+            end
         end
 
         if PadlockCode and Toggles.GA_AutoPadlockSolve.Value and LocalPlayer:GetAttribute("CurrentRoom") <= 51 then
@@ -1492,7 +1453,11 @@ local Connections = {
     LocalPlayer.CharacterAdded:Connect(function(v)
         v:WaitForChild("Collision", 9e9)
 
-        ClonedCollision = v.Collision:Clone()
+        if ClonedCollision and ClonedCollision.Parent then
+            ClonedCollision:Destroy()
+        end
+
+        ClonedCollision = v:WaitForChild("Collision"):Clone()
         ClonedCollision.Parent = v
 
         ClonedCollision.Name = "_CollisionClone"
@@ -1500,7 +1465,11 @@ local Connections = {
         ClonedCollision.CanCollide = false
         ClonedCollision.CanQuery = false
         ClonedCollision.CustomPhysicalProperties = PhysicalProperties.new(0.01, 0.7, 0, 1, 1)
-        ClonedCollision.CollisionCrouch:Destroy()
+
+        local CollisionCrouch = ClonedCollision:FindFirstChild("CollisionCrouch")
+        if CollisionCrouch then
+            CollisionCrouch:Destroy()
+        end
     end),
 
     LocalPlayer.PlayerGui.ChildAdded:Connect(function(v)
@@ -1733,9 +1702,12 @@ local Connections = {
                 v:WaitForChild("Hidden", 9e9)
                 v.Hidden.CanTouch = not Toggles.ES_AntiDupe.Value
 
-                v:WaitForChild("LockPart", 2):WaitForChild("UnlockPrompt")
-                if v:FindFirstChild("LockPart") then
-                    v.LockPart.UnlockPrompt.Enabled = not Toggles.ES_AntiDupe.Value
+                local LockPart = v:WaitForChild("LockPart", 2)
+                if LockPart then
+                    local UnlockPrompt = LockPart:WaitForChild("UnlockPrompt", 2)
+                    if UnlockPrompt then
+                        UnlockPrompt.Enabled = not Toggles.ES_AntiDupe.Value
+                    end
                 end
 
             elseif v.Name == "FigureRig" then
@@ -1753,7 +1725,10 @@ local Connections = {
                 while not next(Anchors) and task.wait() and not Library.Unloaded do
                     for _, Anchor in v:GetChildren() do
                         if Anchor.Name == "MinesAnchor" and not Anchor:GetAttribute("Activated") then
-                            table.insert(Anchors, AnchorIdentify[Anchor.Sign.TextLabel.Text], Anchor)
+                            local AnchorIndex = AnchorIdentify[Anchor.Sign.TextLabel.Text]
+                            if AnchorIndex then
+                                table.insert(Anchors, AnchorIndex, Anchor)
+                            end
                         end
                     end
 
@@ -1762,19 +1737,29 @@ local Connections = {
                         table.insert(AnchorsIndex, Index)
                     end
 
-                    local NumberIndex = math.min( unpack(AnchorsIndex) )
+                    if #AnchorsIndex == 0 then
+                        continue
+                    end
+
+                    local NumberIndex = math.min(unpack(AnchorsIndex))
                     local NextAnchor = Anchors[NumberIndex]
+                    if not NextAnchor then
+                        continue
+                    end
 
                     if NumberIndex > 1 then
                         local Code = LocalPlayer.PlayerGui.MainUI.MainFrame.AnchorHintFrame.Code.Text
                         local Offset = tonumber(NextAnchor.Note.SurfaceGui.TextLabel.Text)
+                        if not Offset then
+                            continue
+                        end
 
                         local Solved = SolveAnchor(Code, Offset)
 
                         task.spawn(function()
                             while not Library.Unloaded and task.wait() and not NextAnchor:GetAttribute("Activated") do
                                 if Toggles.GA_AnchorAutoSolve.Value and (LocalPlayer.Character.Collision.Position - NextAnchor.AnchorBase.Position).Magnitude < 12 then
-                                    NextAnchor.AnchorRemote:InvokeServer( tostring(Code) )
+                                    NextAnchor.AnchorRemote:InvokeServer(tostring(Solved))
                                 end
                             end
                         end)
@@ -1846,7 +1831,7 @@ local Connections = {
                 elseif v.Name == "LiveSanity" then
                     task.delay(0.2, function()
 
-                        if workspace:FindFirstChild()("EntityModel") then
+                        if workspace:FindFirstChild("EntityModel") then
                             v.Enabled = not Toggles.VR_NoHasteEffect.Value
                         end
 
@@ -2020,8 +2005,8 @@ local Connections = {
                         DebugPart.CanCollide = false
                         DebugPart.CanQuery = false
                         DebugPart.Anchored = true
-                        DebugPart.Name = i
-                        DebugPart.Shape = "Ball"
+                        DebugPart.Name = tostring(i)
+                        DebugPart.Shape = Enum.PartType.Ball
                         DebugPart.Size = Vector3.new(3, 3, 3)
 
                         Instance.new("Highlight", DebugPart)
@@ -2060,7 +2045,8 @@ local Connections = {
                             local Prediction = (v:GetAttribute("_Prediction") * 3) * Number
 
                             if workspace:FindFirstChild("LXDebug") then
-                                workspace.LXDebug[i].Position = Part.Position + Prediction
+                                local DebugPart = workspace.LXDebug:FindFirstChild(tostring(i))
+                                if DebugPart then DebugPart.Position = Part.Position + Prediction end
                             end
 
                             if not LocalPlayer.Character:GetAttribute("Hiding") and Vector3.new(Prediction.X, 0, Prediction.Z).Magnitude > 1 then
@@ -2123,7 +2109,7 @@ namecall = hookmetamethod(game, "__namecall", newcclosure(function(v, ...)
 
                 local Tool = LocalPlayer.Character:FindFirstChildWhichIsA("Tool")
 
-                Arguments[1] = not (Tool and Tool.Name == "Crucifix") ~= nil
+                Arguments[1] = not (Tool and Tool.Name == "Crucifix")
 
             elseif v.Name == "A90" and Toggles.ER_NoA90Damage.Value then
 
@@ -2286,7 +2272,10 @@ for _, v in Rooms:GetDescendants() do
                 while not next(Anchors) and task.wait() and not Library.Unloaded do
                     for _, Anchor in v:GetChildren() do
                         if Anchor.Name == "MinesAnchor" and not Anchor:GetAttribute("Activated") then
-                            table.insert(Anchors, AnchorIdentify[Anchor.Sign.TextLabel.Text], Anchor)
+                            local AnchorIndex = AnchorIdentify[Anchor.Sign.TextLabel.Text]
+                            if AnchorIndex then
+                                table.insert(Anchors, AnchorIndex, Anchor)
+                            end
                         end
                     end
 
@@ -2295,12 +2284,22 @@ for _, v in Rooms:GetDescendants() do
                         table.insert(AnchorsIndex, Index)
                     end
 
-                    local NumberIndex = math.min( unpack(AnchorsIndex) )
+                    if #AnchorsIndex == 0 then
+                        continue
+                    end
+
+                    local NumberIndex = math.min(unpack(AnchorsIndex))
                     local NextAnchor = Anchors[NumberIndex]
+                    if not NextAnchor then
+                        continue
+                    end
 
                     if NumberIndex > 1 then
                         local Code = LocalPlayer.PlayerGui.MainUI.MainFrame.AnchorHintFrame.Code.Text
                         local Offset = tonumber(NextAnchor.Note.SurfaceGui.TextLabel.Text)
+                        if not Offset then
+                            continue
+                        end
 
                         local Solved = SolveAnchor(Code, Offset)
 
@@ -2333,9 +2332,9 @@ for _, v in Rooms:GetDescendants() do
                         table.insert(EspTable.Interactables.Anchors, {Highlight, TextLabel})
                     end
 
-                    NextAnchor.AttributeChanged:Wait()
+                    NextAnchor:GetAttributeChangedSignal("Activated"):Wait()
                     RemoveEspSmooth(NextAnchor)
-                    v.Console.Button.ActivateEventPrompt.AttributeChanged:Wait()
+                    v.Console.Button.ActivateEventPrompt:GetAttributeChangedSignal("Interactions"):Wait()
 
                     table.clear(Anchors)
                 end
@@ -2592,7 +2591,7 @@ task.spawn(function()
 
             local Clone = LocalPlayer.Character.Head:Clone()
             Clone.Parent = ThirdpersonParts
-            Clone.Material = "SmoothPlastic"
+            Clone.Material = Enum.Material.SmoothPlastic
 
             local ThirdpersonRenderstepped = game:GetService("RunService").RenderStepped:Connect(function()
                 if Main_Game then
@@ -2707,7 +2706,6 @@ task.spawn(function()
         for _, Connection in Connections do
             Connection:Disconnect()
         end
-        Detection:Disconnect()
         ThirdpersonParts:Destroy()
         LXNotifications:Destroy()
         ClonedCollision:Destroy()
@@ -2764,6 +2762,5 @@ task.spawn(function()
         updateRPC(Toggles.DS_BSRPC.Value)
     end)
 
-    ErrorMessageOut:Disconnect()
-    Notify("Load successful.", "Loading finished in ".. string.format("%.2f", tick() - Loadtime) .." seconds.", 10 / 3, true)
+    Notify("Load successful.", "Loading finished in ".. string.format("%.2f", os.clock() - executedAt) .." seconds.", 10 / 3, true)
 end)
