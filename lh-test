@@ -1,10 +1,12 @@
 local LocalPlayer = game:GetService("Players").LocalPlayer
 local executedAt = os.clock()
 
-while task.wait(1) do
-    local elapsed = math.round(os.clock() - executedAt)
-    print("You've been running the script for " .. elapsed .. " seconds!")
-end
+task.spawn(function()
+    while task.wait(1) do
+        local elapsed = math.round(os.clock() - executedAt)
+        print("You've been running the script for " .. elapsed .. " seconds!")
+    end
+end)
 
 getgenv().Lolhax = {
     Legit = true
