@@ -1,6 +1,8 @@
-local Loadtime = os.Clock()
-if shared.Hastelepasta then
-    return 
+local executedAt = os.clock()
+
+while task.wait(1) do
+    local elapsed = math.round(os.clock() - executedAt)
+    print("You've been running the script for " .. elapsed .. " seconds!")
 end
 
 getgenv().Lolhax = {
