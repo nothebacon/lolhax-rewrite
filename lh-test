@@ -1,4 +1,10 @@
 local Loadtime = os.Clock()
+if shared.Hastelepasta then
+    return 
+end
+
+getgenv().Lolhax = {
+    Legit = true
 local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
 local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
 local SaveManager = loadstring(game:HttpGet(repo .. "addons/SaveManager.lua"))()
