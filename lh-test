@@ -1,11 +1,7 @@
 -- local executedAt = os.clock()
 
-while task.wait(1) do
-    local elapsed = math.round(os.clock() - executedAt)
-    print("You've been running the script for " .. elapsed .. " seconds!")
-end
-
 getgenv().Lolhax = {
+}
     Legit = true
 local repo = "https://raw.githubusercontent.com/deividcomsono/Obsidian/main/"
 local Library = loadstring(game:HttpGet(repo .. "Library.lua"))()
